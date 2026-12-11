@@ -1,0 +1,63 @@
+Agent fleet roster audit  (as of 2026-01-15)
+
+Quota
+  ledger rows 18 = 17 counted + 1 note-only (field-notes)
+  rows add up to 93 units = 465.00 USD; published 90 (difference +3)
+    coordination: 12 across 3 rows
+    knowledge: 24 across 5 rows
+    legacy: 10 across 2 rows
+    operations: 18 across 3 rows
+    platform: 29 across 4 rows
+  level bands: lead-1 [8.0]; specialist-1 [4.0]; specialist-2 [4.0]; specialist-3 [6.0, 7.0]
+  active seats with a quota but no counted row: vendor-scout
+  active seats with no quota at all: field-notes
+
+Backups
+  17 active seats: formal activated 4, formal pending 1, temporary 5, explicit none 1, empty 6
+  usable backup: 4/17 = 23.5%  (named, active, in date, and evidenced where activation is claimed)
+  critical seats without one: finance-reconciler, ops-scheduler, security-review
+  concentration: ops-scheduler covers platform-release, research-briefing, support-queue; its own backup is not usable
+
+Anomalies (20)
+  ! duplicate-seat-id  docs-editor: appears 2 times; only the first row is audited  [roster line 21]
+  ! amount-mismatch  data-quality: 4 units at 5 each is 20.00 USD, ledger says 18.00  [ledger line 11]
+  ! unreadable-number  translation-queue: performance_factor is 'pending', which is not a number  [ledger line 13]
+  ! row-arithmetic  support-queue: base 4 x factor 1.25 = 5, but issued_units says 4  [ledger line 15]
+  ! level-band-spread  -: level specialist-3 has base values [6.0, 7.0]: ops-scheduler (6), quality-gate (7), research-briefing (6), data-catalog (6), finance-reviewer (6), legacy-import (6). Either the band is wrong or an exception is undocumented
+  ! published-total-differs  -: rows add up to 93 units, published total is 90 (difference +3)
+  ! published-row-count-differs  -: 17 counted rows, published count is 16
+  ! published-group-differs  -: group 'legacy' adds up to 10, published 8 (difference +2)
+  ! published-group-differs  -: group 'platform' adds up to 29, published 28 (difference +1)
+  ! ledger-orphan  old-prototype: has a ledger row but no roster seat  [ledger line 19]
+  ! level-disagrees  calendar-desk: ledger specialist-1, roster specialist-2  [ledger line 4, roster line 19]
+  ! quota-disagrees  quality-gate: ledger 7, roster 6  [ledger line 8, roster line 18]
+  ! inactive-seat-counted  legacy-import: counted at 6 units while the roster says 'retired'  [ledger line 18, roster line 16]
+  ! active-seat-not-counted  vendor-scout: active with quota_units 5 but has no ledger row  [roster line 13]
+  ! temporary-backup-lapsed  research-briefing: review date 2025-12-31 is before 2026-01-15; confirm it or replace it  [roster line 6]
+  ! activated-without-evidence  finance-reconciler: activation is a claim until a drill or a real handover is written down  [roster line 10]
+  ! backup-not-on-roster  security-review: backup ghost-reviewer is not on the roster  [roster line 17]
+  ! backup-is-self  calendar-desk: the seat is its own backup  [roster line 19]
+  ! backup-inactive  translation-queue: backup archive-index is 'retired', not active  [roster line 20]
+  ! backup-concentration  ops-scheduler: is the named backup for 3 seats (platform-release, research-briefing, support-queue) and has no usable backup of its own
+
+Notes
+  - 1 inactive seat(s) still carry a quota figure for the record and are correctly left out of the total: archive-index
+
+Seat by seat
+  gap calendar-desk          temporary          calendar-desk          the seat is its own backup
+  ok  coord-intake           formal_activated   coord-triage           formal, activated, evidence on record
+  ok  coord-triage           formal_activated   coord-intake           formal, activated, evidence on record
+  gap data-catalog           formal_pending     data-quality           named, but never activated
+  gap data-quality           empty              -                      nothing recorded
+  gap docs-editor            empty              -                      nothing recorded
+  gap field-notes            empty              -                      nothing recorded
+  gap finance-reconciler     formal_activated   finance-reviewer       marked activated with no evidence on record
+  gap finance-reviewer       explicit_none      -                      no backup, stated out loud
+  gap ops-scheduler          empty              -                      nothing recorded
+  ok  platform-release       temporary          ops-scheduler          temporary, named and in date
+  gap quality-gate           empty              -                      nothing recorded
+  gap research-briefing      temporary          ops-scheduler          temporary cover lapsed on 2025-12-31
+  gap security-review        formal_activated   ghost-reviewer         backup ghost-reviewer is not on the roster
+  ok  support-queue          temporary          ops-scheduler          temporary, named and in date
+  gap translation-queue      temporary          archive-index          backup archive-index is 'retired', not active
+  gap vendor-scout           empty              -                      nothing recorded

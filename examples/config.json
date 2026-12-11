@@ -1,0 +1,17 @@
+{
+  "as_of": "2026-01-15",
+  "active_statuses": ["active"],
+  "unit_label": "units",
+  "currency": "USD",
+  "amount_per_unit": 5.0,
+  "concentration_threshold": 3,
+  "published_total_units": 90,
+  "published_counted_rows": 16,
+  "published_groups": {
+    "coordination": 12,
+    "platform": 28,
+    "knowledge": 24,
+    "operations": 18,
+    "legacy": 8
+  }
+}

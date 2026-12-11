@@ -1,0 +1,21 @@
+seat_id,name,team,level,quota_units,status,criticality,backup_type,backup_activated,backup_seat_id,backup_evidence,backup_review_by
+coord-intake,Intake coordinator,Coordination,specialist-2,4,active,critical,formal,yes,coord-triage,handover drill 2025-12-10,
+coord-triage,Triage coordinator,Coordination,specialist-2,4,active,high,formal,yes,coord-intake,handover drill 2025-12-10,
+platform-release,Release manager,Platform,lead-1,8,active,critical,temporary,,ops-scheduler,,2026-02-01
+ops-scheduler,Scheduler,Platform,specialist-3,6,active,critical,,,,,
+research-briefing,Briefing researcher,Knowledge,specialist-3,6,active,standard,temporary,,ops-scheduler,,2025-12-31
+support-queue,Support queue,Operations,specialist-2,4,active,high,temporary,,ops-scheduler,,2026-03-01
+data-catalog,Data cataloguer,Knowledge,specialist-3,6,active,high,formal,no,data-quality,,
+data-quality,Data quality checker,Knowledge,specialist-2,4,active,standard,,,,,
+finance-reconciler,Reconciler,Operations,lead-1,8,active,critical,formal,yes,finance-reviewer,,
+finance-reviewer,Finance reviewer,Operations,specialist-3,6,active,high,none,,,,
+docs-editor,Documentation editor,Knowledge,specialist-2,4,active,standard,,,,,
+vendor-scout,Vendor scout,Operations,specialist-2,5,active,standard,,,,,
+field-notes,Field notes,Knowledge,specialist-1,,active,standard,,,,,
+archive-index,Archive index,Knowledge,specialist-2,4,retired,standard,,,,,
+legacy-import,Legacy importer,Platform,specialist-3,6,retired,standard,,,,,
+security-review,Security reviewer,Platform,lead-1,8,active,critical,formal,yes,ghost-reviewer,drill note on file,
+quality-gate,Quality gate,Platform,specialist-3,6,active,high,,,,,
+calendar-desk,Calendar desk,Coordination,specialist-2,4,active,standard,temporary,,calendar-desk,,2026-02-15
+translation-queue,Translation queue,Knowledge,specialist-2,4,active,standard,temporary,,archive-index,,2026-02-15
+docs-editor,Documentation editor (second row),Knowledge,specialist-2,4,active,standard,,,,,

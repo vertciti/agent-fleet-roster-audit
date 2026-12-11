@@ -1,0 +1,19 @@
+seat_id,level,base_units,performance_factor,issued_units,amount,group,note
+coord-intake,specialist-2,4,1.0,4,20,coordination,
+coord-triage,specialist-2,4,1.0,4,20,coordination,
+calendar-desk,specialist-1,4,1.0,4,20,coordination,
+platform-release,lead-1,8,1.0,8,40,platform,
+ops-scheduler,specialist-3,6,1.0,6,30,platform,
+security-review,lead-1,8,1.0,8,40,platform,
+quality-gate,specialist-3,7,1.0,7,35,platform,raised in December
+research-briefing,specialist-3,6,1.0,6,30,knowledge,
+data-catalog,specialist-3,6,1.0,6,30,knowledge,
+data-quality,specialist-2,4,1.0,4,18,knowledge,
+docs-editor,specialist-2,4,1.0,4,20,knowledge,
+translation-queue,specialist-2,4,pending,4,20,knowledge,
+field-notes,specialist-1,,,,,knowledge,not graded yet
+support-queue,specialist-2,4,1.25,4,20,operations,factor agreed but not applied
+finance-reconciler,lead-1,8,1.0,8,40,operations,
+finance-reviewer,specialist-3,6,1.0,6,30,operations,
+legacy-import,specialist-3,6,1.0,6,30,legacy,
+old-prototype,specialist-2,4,1.0,4,20,legacy,
